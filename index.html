@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercy Habesha Gold</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      background-color: #faf8f5;
+      color: #1e293b;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #ffffff;
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #b45309, #d97706);
+    }
+    @keyframes tickerMove {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+    .ticker-list {
+      animation: tickerMove 24s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-list {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- SIMPLE CLEAN HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-amber-200/80">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2 font-extrabold text-amber-800 text-base sm:text-lg">
+        <span class="w-8 h-8 rounded-lg gold-btn flex items-center justify-center text-sm font-black">M</span>
+        <span>Mercy Habesha Gold</span>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- 3 Languages -->
+        <div class="flex bg-amber-50 border border-amber-200 rounded-lg p-0.5 text-xs font-semibold">
+          <button onclick="setLang('am')" id="btn-am" class="px-2 py-1 rounded-md bg-amber-600 text-white">አማርኛ</button>
+          <button onclick="setLang('en')" id="btn-en" class="px-2 py-1 rounded-md text-slate-700">EN</button>
+          <button onclick="setLang('om')" id="btn-om" class="px-2 py-1 rounded-md text-slate-700">OM</button>
+        </div>
+
+        <div id="guest-nav" class="flex items-center gap-1.5">
+          <button onclick="openAuth('login')" data-t="login" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-300 text-amber-900 bg-white hover:bg-amber-50">ግባ</button>
+          <button onclick="openAuth('register')" data-t="register" class="px-3 py-1.5 rounded-lg text-xs font-bold gold-btn">ተመዝገብ</button>
+        </div>
+
+        <div id="user-nav" class="hidden items-center gap-1.5">
+          <a href="#wallet" id="nav-user-name" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">User</a>
+          <button onclick="logoutMember()" data-t="logout" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">ውጣ</button>
+        </div>
+
+        <button onclick="openAdmin()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-amber-100">Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO: SIMPLE & APPEALING GOLD MESSAGE -->
+  <section id="top" class="max-w-5xl mx-auto px-4 pt-10 pb-12 text-center">
+    <span data-t="badge" class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-4">
+      ዋና መስሪያ ቤት ዱባይ • የኢትዮጵያ የወርቅ ኢንቨስትመንት
+    </span>
+    <h1 data-t="hero_h1" class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-snug max-w-3xl mx-auto">
+      በትንሽ ብር ቋሚነት ያለው ትርፍ በወርቅ ንግድ ኢንቨስትመንት
+    </h1>
+    <p data-t="hero_p" class="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+      Mercy Habesha Gold አዲስ በጀመረችው የወርቅ ኢንቨስትመንት ለኢትዮጵያውያን እንዲመች አድርጋ ትርፍ ክፍፍል አዘጋጅታለች። በአሁኑ ሰዓት ገንዘብ ባንክ ከማስቀመጥ ይልቅ በወርቅ ንግድ ላይ ቢሳተፉ በትንሽ ብር ቋሚነት ያለው ትርፍ ያተርፋሉ።
+    </p>
+
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <button onclick="openAuth('register')" data-t="cta_start" class="px-6 py-3 rounded-xl text-sm font-bold gold-btn shadow-sm">አሁን ጀምር</button>
+      <a href="#vips" data-t="cta_vip" class="px-6 py-3 rounded-xl text-sm font-bold bg-white border border-amber-300 text-amber-900 hover:bg-amber-50">VIP ፓኬጆች</a>
+    </div>
+
+    <!-- SIMPLE BANK VS GOLD CARD -->
+    <div class="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <p data-t="bank_lbl" class="text-xs font-bold text-slate-400 uppercase">ባንክ ማስቀመጥ</p>
+        <p data-t="bank_txt" class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+          ገንዘብ ባንክ ብቻ ማስቀመጥ በዓመት አንዴ የሚታይ ዝቅተኛ ወለድ ብቻ ይሰጣል፤ የገንዘብዎን እድገት በፍጥነት አያሳድግም።
+        </p>
+      </div>
+      <div class="bg-amber-50/80 rounded-2xl p-5 border border-amber-300">
+        <p data-t="gold_lbl" class="text-xs font-bold text-amber-800 uppercase">በወርቅ ንግድ መሳተፍ (10% / ቀን)</p>
+        <p data-t="gold_txt" class="mt-1.5 text-sm text-slate-800 font-medium leading-relaxed">
+          በትንሽ ብር ከ 6,000 ETB ጀምሮ በወርቅ ንግድ ትርፍ ክፍፍል በመሳተፍ በየቀኑ 10% የተጣራ ትርፍ በቋሚነት ያግኙ።
+        </p>
+      </div>
+    </div>
+
+    <!-- TWO GOLD PHOTOS -->
+    <div class="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="bg-white rounded-2xl overflow-hidden border border-amber-200/80">
+        <img id="gold-photo-1" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" alt="Gold Jewelry 1" class="w-full h-56 object-cover" />
+        <div class="p-3 flex items-center justify-between text-xs">
+          <span data-t="p1_cap" class="font-bold text-slate-700">የሀበሻ የወርቅ ጌጣጌጥ</span>
+          <label class="cursor-pointer text-amber-700 font-semibold hover:underline">
+            <span data-t="change_img">ቀይር</span>
+            <input type="file" accept="image/*" class="hidden" onchange="changeGoldPhoto(1, event)" />
+          </label>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden border border-amber-200/80">
+        <img id="gold-photo-2" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80" alt="Gold Jewelry 2" class="w-full h-56 object-cover" />
+        <div class="p-3 flex items-center justify-between text-xs">
+          <span data-t="p2_cap" class="font-bold text-slate-700">የዱባይ የወርቅ ሀብል</span>
+          <label class="cursor-pointer text-amber-700 font-semibold hover:underline">
+            <span data-t="change_img">ቀይር</span>
+            <input type="file" accept="image/*" class="hidden" onchange="changeGoldPhoto(2, event)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP PACKAGES (10% DAILY NET PROFIT) -->
+  <section id="vips" class="max-w-5xl mx-auto px-4 py-10">
+    <h2 data-t="vip_h2" class="text-xl sm:text-2xl font-extrabold text-slate-900 text-center mb-6">የ VIP ፓኬጆች (በቀን 10% ትርፍ)</h2>
+    <div id="vip-list" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- SIMPLE CALCULATOR -->
+  <section class="max-w-5xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl p-6 border border-amber-200/80">
+      <h3 data-t="calc_h3" class="text-base sm:text-lg font-extrabold text-slate-900 mb-4">የትርፍ ማስያ (10% የቀን ትርፍ + ሪፈራል 15% / 7% / 3%)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div>
+            <label class="block text-slate-600 font-semibold mb-1" data-t="lbl_vip">VIP ይምረጡ</label>
+            <select id="calc-vip" onchange="calcProfit()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold">
+              <option value="6000">VIP 1 — 6,000 ETB (600/ቀን)</option>
+              <option value="13000">VIP 2 — 13,000 ETB (1,300/ቀን)</option>
+              <option value="26000">VIP 3 — 26,000 ETB (2,600/ቀን)</option>
+            </select>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span>Level 1 (15%)</span><strong id="c-l1-v" class="text-amber-700">3</strong></div>
+            <input id="c-l1" type="range" min="0" max="30" value="3" oninput="calcProfit()" class="w-full accent-amber-600" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span>Level 2 (7%)</span><strong id="c-l2-v" class="text-amber-700">6</strong></div>
+            <input id="c-l2" type="range" min="0" max="60" value="6" oninput="calcProfit()" class="w-full accent-amber-600" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span>Level 3 (3%)</span><strong id="c-l3-v" class="text-amber-700">10</strong></div>
+            <input id="c-l3" type="range" min="0" max="100" value="10" oninput="calcProfit()" class="w-full accent-amber-600" />
+          </div>
+        </div>
+
+        <div class="bg-amber-50/70 rounded-2xl p-5 border border-amber-200 space-y-2.5 text-sm">
+          <div class="flex justify-between"><span class="text-slate-600" data-t="c_daily">የቀን VIP ትርፍ:</span><strong id="c-daily" class="text-emerald-700">600 ETB</strong></div>
+          <div class="flex justify-between"><span class="text-slate-600" data-t="c_ref">የሪፈራል ቦነስ:</span><strong id="c-ref" class="text-amber-800">4,560 ETB</strong></div>
+          <div class="flex justify-between pt-2 border-t border-amber-200"><span class="font-bold text-slate-800" data-t="c_30">የ 30 ቀን ጠቅላላ:</span><strong id="c-30" class="text-lg font-extrabold text-slate-900">22,560 ETB</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBER WALLET & INVITATION CODE -->
+  <section id="wallet" class="max-w-5xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl p-6 border border-amber-200/80">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <h2 data-t="wal_h2" class="text-lg font-extrabold text-slate-900">የአባል ሂሳብ</h2>
+          <p class="text-xs text-slate-500"><span id="w-name">አባል</span> • <span id="w-vip" class="text-emerald-700 font-bold">Standard</span></p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openDeposit(0)" data-t="btn_buy" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn">+ VIP ይግዙ / እስክሪን ሹት</button>
+          <button onclick="openWithdraw()" data-t="btn_wd" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">ወጪ ያድርጉ</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 my-4 text-center">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-[11px] text-slate-500" data-t="w_bal">ቀሪ ሂሳብ</p>
+          <p id="w-bal" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-0.5">0 ETB</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-[11px] text-slate-500" data-t="w_day">የቀን ትርፍ</p>
+          <p id="w-day" class="text-base sm:text-lg font-extrabold text-amber-700 mt-0.5">0 ETB</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-[11px] text-slate-500" data-t="w_code">የመጋበዣ ኮድ</p>
+          <p id="w-code" class="text-base sm:text-lg font-mono font-extrabold text-slate-900 mt-0.5">MHG-8492</p>
+        </div>
+      </div>
+
+      <div id="w-txs" class="space-y-2 text-xs"></div>
+    </div>
+  </section>
+
+  <!-- LIVE WITHDRAWALS TICKER (**** MASKED) -->
+  <section class="max-w-5xl mx-auto px-4 py-6">
+    <div class="bg-white rounded-2xl p-5 border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h3 data-t="pay_h3" class="text-sm font-extrabold text-slate-900">የቅርብ ጊዜ ወጪዎች (Live Payouts)</h3>
+        <span class="text-[11px] text-emerald-700 font-bold">Telebirr & CBE</span>
+      </div>
+      <div class="ticker-wrap h-44 overflow-hidden">
+        <div id="payout-rows" class="ticker-list space-y-1.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM COMBINED: ስለ አገልግሎቶቻችን & እርዳታ ለማግኘት ብቻ -->
+  <footer class="max-w-5xl mx-auto px-4 pt-6 pb-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- ስለ አገልግሎቶቻችን -->
+      <div class="bg-white rounded-2xl p-6 border border-amber-200/80 space-y-3">
+        <h2 data-t="about_h2" class="text-lg font-extrabold text-slate-900">ስለ አገልግሎቶቻችን</h2>
+        <p class="text-xs text-slate-500">
+          <strong>Headquarters:</strong> Dubai, UAE • <strong data-t="rep_lbl">የኢትዮጵያ ተወካይ:</strong> <span id="f-rep" class="font-bold text-slate-800">Theodors kasahun</span>
+        </p>
+        <p data-t="about_p1" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Mercy Habesha Gold ዋና መስሪያ ቤቱን በዱባይ ያደረገ እና በኢትዮጵያ ተወካይ ያለው የወርቅ፣ የሪል እስቴት፣ የግብርና እና የንግድ ኢንቨስትመንት ፕላትፎርም ነው።
+        </p>
+        <p data-t="about_p2" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          ግልጽ ውሎች፣ ግልጽ የገቢና የወጪ መዝገቦች፣ ትክክለኛ የቀንና የሳምንት ሪፖርቶች፣ የትርፍና ኪሳራ ግልጽነት እና የአባላት መረጃ ጥበቃ ዋና መርሆቻችን ናቸው።
+        </p>
+      </div>
+
+      <!-- እርዳታ ለማግኘት ብቻ -->
+      <div class="bg-amber-50/70 rounded-2xl p-6 border border-amber-300 space-y-3">
+        <h2 data-t="sup_h2" class="text-lg font-extrabold text-slate-900">እርዳታ ለማግኘት ብቻ</h2>
+        <p data-t="sup_p" class="text-xs sm:text-sm text-slate-600">ለእርዳታ በቀጥታ በስልክ፣ በቴሌግራም ወይም በ Online Support ያግኙን።</p>
+
+        <div class="space-y-2.5 pt-1">
+          <a id="f-phone-a" href="tel:0952769606" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-amber-200 hover:border-amber-400">
+            <span class="text-xs font-semibold text-slate-500" data-t="phone_lbl">ቀጥታ ስልክ</span>
+            <strong id="f-phone" class="text-sm font-extrabold text-slate-900">0952769606</strong>
+          </a>
+          <a id="f-tg-a" href="https://t.me/Habeshagoldcom" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-amber-200 hover:border-amber-400">
+            <span class="text-xs font-semibold text-slate-500">Telegram</span>
+            <strong id="f-tg" class="text-sm font-extrabold text-amber-800">@Habeshagoldcom</strong>
+          </a>
+          <button onclick="openChat()" class="w-full py-3 rounded-xl text-xs sm:text-sm font-bold gold-btn">
+            <span data-t="chat_btn">Online Support ይክፈቱ</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL (SIMPLE LOGIN / REGISTER) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 relative border border-amber-200">
+      <button onclick="closeM('auth-modal')" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl mb-4 text-xs font-bold">
+        <button id="tab-l" onclick="switchAuth('login')" data-t="login" class="py-2 rounded-lg bg-amber-600 text-white">ግባ</button>
+        <button id="tab-r" onclick="switchAuth('register')" data-t="register" class="py-2 rounded-lg text-slate-700">ተመዝገብ</button>
+      </div>
+
+      <form id="f-login" onsubmit="doLogin(event)" class="space-y-3 text-sm">
+        <input type="tel" id="l-phone" required placeholder="09..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+        <input type="password" id="l-pass" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+        <button type="submit" data-t="login" class="w-full py-2.5 rounded-xl font-bold gold-btn">ግባ</button>
+      </form>
+
+      <form id="f-reg" onsubmit="doRegister(event)" class="hidden space-y-3 text-sm">
+        <input type="text" id="r-name" required placeholder="ሙሉ ስም / Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+        <input type="tel" id="r-phone" required placeholder="09..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+        <input type="password" id="r-pass" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+        <input type="text" id="r-code" placeholder="የመጋበዣ ኮድ (አማራጭ)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono" />
+        <button type="submit" data-t="register" class="w-full py-2.5 rounded-xl font-bold gold-btn">ተመዝገብ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DEPOSIT MODAL (CBE & TELEBIRR SHOWN ONLY HERE + SCREENSHOT UPLOAD ONLY) -->
+  <div id="dep-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 relative border border-amber-200 my-6">
+      <button onclick="closeM('dep-modal')" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      <h3 data-t="dep_h3" class="text-lg font-extrabold text-slate-900 mb-3">VIP ፓኬጅ ይግዙ</h3>
+
+      <div id="dep-vips" class="grid grid-cols-3 gap-2 mb-4 text-center text-xs"></div>
+
+      <div class="grid grid-cols-2 gap-2 mb-3 text-xs font-bold">
+        <button type="button" id="m-tb" onclick="pickPay('tb')" class="p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900">Telebirr</button>
+        <button type="button" id="m-cbe" onclick="pickPay('cbe')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700">CBE</button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 mb-4 text-xs space-y-1">
+        <p class="text-slate-600"><span data-t="acc_name">ስም፡</span> <strong id="dep-holder" class="text-slate-900">Theodors kasahun</strong></p>
+        <p id="dep-acc-lbl" class="text-slate-500">Telebirr</p>
+        <p id="dep-acc-num" class="text-base font-mono font-extrabold text-amber-900 select-all">0952769606</p>
+      </div>
+
+      <form onsubmit="sendScreenshot(event)" class="space-y-3">
+        <label class="block text-xs font-bold text-slate-800" data-t="ss_lbl">እስክሪን ሹት ላኩ (Screenshot)</label>
+        <input type="file" id="ss-file" accept="image/*" required onchange="prevSS(event)" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-slate-50" />
+        <img id="ss-prev" src="" alt="Preview" class="hidden w-full h-36 object-contain rounded-xl bg-slate-100" />
+        <button type="submit" data-t="ss_btn" class="w-full py-2.5 rounded-xl text-sm font-bold gold-btn">እስክሪን ሹት ላክ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- WITHDRAW MODAL -->
+  <div id="wd-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 relative border border-amber-200">
+      <button onclick="closeM('wd-modal')" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      <h3 data-t="btn_wd" class="text-lg font-extrabold text-slate-900 mb-3">ወጪ ያድርጉ</h3>
+      <form onsubmit="doWithdraw(event)" class="space-y-3 text-sm">
+        <select id="wd-m" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50">
+          <option value="Telebirr">Telebirr</option>
+          <option value="CBE">CBE</option>
+        </select>
+        <input type="text" id="wd-acc" required placeholder="09... / 1000..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+        <input type="number" id="wd-amt" min="300" required placeholder="መጠን (ETB)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300" />
+        <button type="submit" data-t="btn_wd" class="w-full py-2.5 rounded-xl font-bold bg-emerald-600 text-white">ወጪ ያድርጉ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECEIPT VIEWER -->
+  <div id="rec-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-4 relative text-center">
+      <button onclick="closeM('rec-modal')" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-slate-100 font-bold">✕</button>
+      <img id="rec-img" src="" alt="Receipt" class="w-full max-h-80 object-contain rounded-xl" />
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL (EMAIL LOGIN + ALL USERS EDIT + SETTINGS) -->
+  <div id="adm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 relative border border-amber-200 my-6">
+      <button onclick="closeM('adm-modal')" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+
+      <div id="adm-login" class="max-w-xs mx-auto py-4 space-y-3">
+        <h3 class="text-base font-extrabold text-slate-900 text-center">Admin Email Login</h3>
+        <form onsubmit="admAuth(event)" class="space-y-2.5 text-sm">
+          <input type="email" id="a-email" required placeholder="admin@mercyhabeshagold.com" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          <input type="password" id="a-pass" required placeholder="Password" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          <button type="submit" class="w-full py-2.5 rounded-xl font-bold gold-btn">Sign In</button>
+        </form>
+      </div>
+
+      <div id="adm-panel" class="hidden space-y-5 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <h3 class="text-base font-extrabold text-slate-900">Admin Control Panel</h3>
+          <button onclick="admOut()" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold">Sign Out</button>
+        </div>
+
+        <!-- ALL USERS -->
+        <div>
+          <h4 class="font-bold text-amber-800 mb-2">All Users (Edit Any User)</h4>
+          <div id="adm-users" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        </div>
+
+        <div id="adm-u-edit" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+          <input type="hidden" id="eu-idx" />
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <input id="eu-name" placeholder="Name" class="px-2.5 py-1.5 rounded-lg border bg-white" />
+            <input id="eu-phone" placeholder="Phone" class="px-2.5 py-1.5 rounded-lg border bg-white" />
+            <select id="eu-vip" class="px-2.5 py-1.5 rounded-lg border bg-white">
+              <option value="None">None</option>
+              <option value="VIP 1">VIP 1</option>
+              <option value="VIP 2">VIP 2</option>
+              <option value="VIP 3">VIP 3</option>
+            </select>
+            <input id="eu-bal" type="number" placeholder="Balance" class="px-2.5 py-1.5 rounded-lg border bg-white" />
+          </div>
+          <button onclick="saveUEdit()" class="px-4 py-1.5 rounded-lg gold-btn font-bold">Save User</button>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border space-y-2">
+            <p class="font-bold text-slate-800">Accounts & Support</p>
+            <input id="s-rep" placeholder="Representative" class="w-full px-2.5 py-1.5 rounded-lg border bg-white" />
+            <input id="s-cbe" placeholder="CBE" class="w-full px-2.5 py-1.5 rounded-lg border bg-white" />
+            <input id="s-tb" placeholder="Telebirr" class="w-full px-2.5 py-1.5 rounded-lg border bg-white" />
+            <input id="s-ph" placeholder="Phone" class="w-full px-2.5 py-1.5 rounded-lg border bg-white" />
+            <input id="s-tg" placeholder="Telegram" class="w-full px-2.5 py-1.5 rounded-lg border bg-white" />
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border space-y-2">
+            <p class="font-bold text-slate-800">VIP Prices (ETB) & Daily %</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="s-v1p" type="number" class="px-2.5 py-1.5 rounded-lg border bg-white" />
+              <input id="s-v1r" type="number" class="px-2.5 py-1.5 rounded-lg border bg-white" />
+              <input id="s-v2p" type="number" class="px-2.5 py-1.5 rounded-lg border bg-white" />
+              <input id="s-v2r" type="number" class="px-2.5 py-1.5 rounded-lg border bg-white" />
+              <input id="s-v3p" type="number" class="px-2.5 py-1.5 rounded-lg border bg-white" />
+              <input id="s-v3r" type="number" class="px-2.5 py-1.5 rounded-lg border bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- APPROVALS -->
+        <div>
+          <h4 class="font-bold text-slate-800 mb-2">Pending Screenshots & Withdrawals</h4>
+          <div id="adm-txs" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+        </div>
+
+        <button onclick="saveCfg()" class="w-full py-2.5 rounded-xl gold-btn font-bold text-sm">Save All Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONVERSATIONAL ONLINE SUPPORT CHAT -->
+  <div class="fixed bottom-4 right-4 z-40">
+    <button id="chat-open-btn" onclick="toggleChat(true)" class="px-4 py-2.5 rounded-full gold-btn text-xs font-bold shadow-lg">
+      💬 Online Support
+    </button>
+    <div id="chat-win" class="hidden w-72 sm:w-80 bg-white rounded-2xl border border-amber-300 shadow-xl overflow-hidden">
+      <div class="gold-btn px-3.5 py-2.5 flex items-center justify-between text-xs font-bold">
+        <span>Mercy Habesha Gold Support</span>
+        <button onclick="toggleChat(false)" class="px-1.5">✕</button>
+      </div>
+      <div id="chat-log" class="h-60 overflow-y-auto p-3 space-y-2 text-xs bg-slate-50"></div>
+      <form onsubmit="sendChat(event)" class="p-2 flex gap-1.5 border-t bg-white">
+        <input id="chat-in" required placeholder="ጥያቄዎን ይጻፉ..." class="flex-1 px-2.5 py-1.5 rounded-lg border text-xs" />
+        <button type="submit" class="px-3 py-1.5 rounded-lg gold-btn text-xs font-bold">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-lg"></div>
+
+  <script>
+    const defCfg = {
+      admEmail: 'admin@mercyhabeshagold.com',
+      admPass: 'admin1234',
+      rep: 'Theodors kasahun',
+      cbe: '1000758332245',
+      tb: '0952769606',
+      ph: '0952769606',
+      tg: '@Habeshagoldcom',
+      vips: [
+        { name: 'VIP 1', price: 6000, rate: 10 },
+        { name: 'VIP 2', price: 13000, rate: 10 },
+        { name: 'VIP 3', price: 26000, rate: 10 }
+      ]
+    };
+
+    let cfg = JSON.parse(localStorage.getItem('mhg_cfg_v2')) || defCfg;
+    let users = JSON.parse(localStorage.getItem('mhg_usr_v2')) || [
+      { name: 'Selamawit Bekele', phone: '0911458284', pass: '1234', code: 'MHG-4102', vip: 'VIP 1', bal: 2400, day: 600 }
+    ];
+    let txs = JSON.parse(localStorage.getItem('mhg_txs_v2')) || [];
+    let curUserIdx = parseInt(localStorage.getItem('mhg_cur_v2'), 10);
+    if (isNaN(curUserIdx)) curUserIdx = -1;
+    let admLogged = localStorage.getItem('mhg_adm_v2') === '1';
+
+    let lang = 'am';
+    let depVipIdx = 0;
+    let payKind = 'tb';
+    let ssData = '';
+
+    const txt = {
+      am: {
+        login: 'ግባ', register: 'ተመዝገብ', logout: 'ውጣ',
+        badge: 'ዋና መስሪያ ቤት ዱባይ • የኢትዮጵያ የወርቅ ኢንቨስትመንት',
+        hero_h1: 'በትንሽ ብር ቋሚነት ያለው ትርፍ በወርቅ ንግድ ኢንቨስትመንት',
+        hero_p: 'Mercy Habesha Gold አዲስ በጀመረችው የወርቅ ኢንቨስትመንት ለኢትዮጵያውያን እንዲመች አድርጋ ትርፍ ክፍፍል አዘጋጅታለች። በአሁኑ ሰዓት ገንዘብ ባንክ ከማስቀመጥ ይልቅ በወርቅ ንግድ ላይ ቢሳተፉ በትንሽ ብር ቋሚነት ያለው ትርፍ ያተርፋሉ።',
+        cta_start: 'አሁን ጀምር', cta_vip: 'VIP ፓኬጆች',
+        bank_lbl: 'ባንክ ማስቀመጥ',
+        bank_txt: 'ገንዘብ ባንክ ብቻ ማስቀመጥ በዓመት አንዴ የሚታይ ዝቅተኛ ወለድ ብቻ ይሰጣል፤ የገንዘብዎን እድገት በፍጥነት አያሳድግም።',
+        gold_lbl: 'በወርቅ ንግድ መሳተፍ (10% / ቀን)',
+        gold_txt: 'በትንሽ ብር ከ 6,000 ETB ጀምሮ በወርቅ ንግድ ትርፍ ክፍፍል በመሳተፍ በየቀኑ 10% የተጣራ ትርፍ በቋሚነት ያግኙ።',
+        p1_cap: 'የሀበሻ የወርቅ ጌጣጌጥ', p2_cap: 'የዱባይ የወርቅ ሀብል', change_img: 'ቀይር',
+        vip_h2: 'የ VIP ፓኬጆች (በቀን 10% ትርፍ)',
+        calc_h3: 'የትርፍ ማስያ (10% የቀን ትርፍ + ሪፈራል 15% / 7% / 3%)',
+        lbl_vip: 'VIP ይምረጡ', c_daily: 'የቀን VIP ትርፍ:', c_ref: 'የሪፈራል ቦነስ:', c_30: 'የ 30 ቀን ጠቅላላ:',
+        wal_h2: 'የአባል ሂሳብ', btn_buy: '+ VIP ይግዙ / እስክሪን ሹት', btn_wd: 'ወጪ ያድርጉ',
+        w_bal: 'ቀሪ ሂሳብ', w_day: 'የቀን ትርፍ', w_code: 'የመጋበዣ ኮድ',
+        pay_h3: 'የቅርብ ጊዜ ወጪዎች (Live Payouts)',
+        about_h2: 'ስለ አገልግሎቶቻችን', rep_lbl: 'የኢትዮጵያ ተወካይ:',
+        about_p1: 'Mercy Habesha Gold ዋና መስሪያ ቤቱን በዱባይ ያደረገ እና በኢትዮጵያ ተወካይ ያለው የወርቅ፣ የሪል እስቴት፣ የግብርና እና የንግድ ኢንቨስትመንት ፕላትፎርም ነው።',
+        about_p2: 'ግልጽ ውሎች፣ ግልጽ የገቢና የወጪ መዝገቦች፣ ትክክለኛ የቀንና የሳምንት ሪፖርቶች፣ የትርፍና ኪሳራ ግልጽነት እና የአባላት መረጃ ጥበቃ ዋና መርሆቻችን ናቸው።',
+        sup_h2: 'እርዳታ ለማግኘት ብቻ', sup_p: 'ለእርዳታ በቀጥታ በስልክ፣ በቴሌግራም ወይም በ Online Support ያግኙን።',
+        phone_lbl: 'ቀጥታ ስልክ', chat_btn: 'Online Support ይክፈቱ',
+        dep_h3: 'VIP ፓኬጅ ይግዙ', acc_name: 'ስም፡', ss_lbl: 'እስክሪን ሹት ላኩ (Screenshot)', ss_btn: 'እስክሪን ሹት ላክ'
+      },
+      en: {
+        login: 'Login', register: 'Register', logout: 'Logout',
+        badge: 'Dubai HQ • Ethiopia Gold Investment',
+        hero_h1: 'Steady Daily Profit Through Gold Trade Investment',
+        hero_p: 'Mercy Habesha Gold has launched a gold profit-sharing program tailored for Ethiopia. Instead of keeping money idle in a bank, join gold trading with a small amount for steady daily profit.',
+        cta_start: 'Start Now', cta_vip: 'VIP Packages',
+        bank_lbl: 'Bank Savings',
+        bank_txt: 'Keeping money only in a bank gives low annual interest paid once a year and grows slowly.',
+        gold_lbl: 'Gold Trade Participation (10% / Day)',
+        gold_txt: 'Start from 6,000 ETB in gold profit-sharing and earn a steady 10% daily net profit.',
+        p1_cap: 'Habesha Gold Jewelry', p2_cap: 'Dubai Gold Necklace', change_img: 'Change',
+        vip_h2: 'VIP Packages (10% Daily Profit)',
+        calc_h3: 'Profit Calculator (10% Daily + Referral 15% / 7% / 3%)',
+        lbl_vip: 'Select VIP', c_daily: 'Daily VIP Profit:', c_ref: 'Referral Bonus:', c_30: '30-Day Total:',
+        wal_h2: 'Member Account', btn_buy: '+ Buy VIP / Screenshot', btn_wd: 'Withdraw',
+        w_bal: 'Balance', w_day: 'Daily Profit', w_code: 'Invite Code',
+        pay_h3: 'Recent Withdrawals (Live Payouts)',
+        about_h2: 'About Our Services', rep_lbl: 'Ethiopia Representative:',
+        about_p1: 'Mercy Habesha Gold is headquartered in Dubai with an Ethiopia Representative, investing across gold, real estate, agriculture, and business.',
+        about_p2: 'Clear terms, transparent deposit/withdrawal records, accurate daily/weekly reports, clear profit/loss reporting, and member privacy guide us.',
+        sup_h2: 'For Support Only', sup_p: 'Reach us directly by phone, Telegram, or Online Support for help.',
+        phone_lbl: 'Direct Phone', chat_btn: 'Open Online Support',
+        dep_h3: 'Buy VIP Package', acc_name: 'Name:', ss_lbl: 'Upload Payment Screenshot', ss_btn: 'Send Screenshot'
+      },
+      om: {
+        login: 'Seeni', register: 'Galmaaʼi', logout: 'Baʼi',
+        badge: 'Waajjira Dubai • Invastimantii Warqee Itoophiyaa',
+        hero_h1: 'Maallaqa Xiqqaan Buʼaa Dhaabbataa Daldala Warqeetiin',
+        hero_p: 'Mercy Habesha Gold qoodinsa buʼaa daldala warqee Itoophiyaanotaaf mijatu qopheesseera. Qarshii baankii kaaʼuu irra daldala warqee irratti hirmaachuun buʼaa dhaabbataa argadhaa.',
+        cta_start: 'Amma Jalqabi', cta_vip: 'Paakeejii VIP',
+        bank_lbl: 'Qusannaa Baankii',
+        bank_txt: 'Qarshii baankii qofa kaaʼuun dhala waggaa xiqqaa waggaatti al tokko kennu qofa argamsiisa.',
+        gold_lbl: 'Daldala Warqee (10% / Guyyaa)',
+        gold_txt: '6,000 ETB irraa eegaluun qoodinsa buʼaa warqee irratti hirmaachuun buʼaa guyyaa 10% argadhaa.',
+        p1_cap: 'Faaya Warqee Habashaa', p2_cap: 'Faaya Warqee Dubai', change_img: 'Jijjiiri',
+        vip_h2: 'Paakeejiiwwan VIP (10% Guyyaa)',
+        calc_h3: 'Shallaggii Buʼaa (10% Guyyaa + Rifarala 15% / 7% / 3%)',
+        lbl_vip: 'VIP Filadhu', c_daily: 'Buʼaa VIP Guyyaa:', c_ref: 'Boonasii Rifaralaa:', c_30: 'Waliigala Guyyaa 30:',
+        wal_h2: 'Herrega Miseensaa', btn_buy: '+ VIP Biti / Screenshot', btn_wd: 'Baafadhu',
+        w_bal: 'Haftee', w_day: 'Buʼaa Guyyaa', w_code: 'Koodii Afeerraa',
+        pay_h3: 'Kaffaltiiwwan Baafaman (Live Payouts)',
+        about_h2: 'Waaʼee Tajaajila Keenyaa', rep_lbl: 'Bakka Buʼaa Itoophiyaa:',
+        about_p1: 'Mercy Habesha Gold waajjira muummee Dubai fi bakka buʼaa Itoophiyaa qaba; warqee, riil isteetii, qonnaa fi daldala irratti hojjeta.',
+        about_p2: 'Seera ifaa, galmee galii fi baasii ifaa, gabaasa guyyaa fi torbanii sirrii fi eegumsa odeeffannoo miseensotaa ni kabajna.',
+        sup_h2: 'Gargaarsaaf Qofa', sup_p: 'Gargaarsaaf bilbilaan, Telegramiin ykn Online Supportiin nu qunnamaa.',
+        phone_lbl: 'Bilbila Kallattii', chat_btn: 'Online Support Bani',
+        dep_h3: 'Paakeejii VIP Biti', acc_name: 'Maqaa:', ss_lbl: 'Iskaariin Shuutii Ergi', ss_btn: 'Ergi'
+      }
+    };
+
+    function saveAll() {
+      localStorage.setItem('mhg_cfg_v2', JSON.stringify(cfg));
+      localStorage.setItem('mhg_usr_v2', JSON.stringify(users));
+      localStorage.setItem('mhg_txs_v2', JSON.stringify(txs));
+      localStorage.setItem('mhg_cur_v2', String(curUserIdx));
+    }
+
+    function setLang(l) {
+      lang = l;
+      ['am', 'en', 'om'].forEach(k => {
+        const b = document.getElementById('btn-' + k);
+        b.className = k === l ? 'px-2 py-1 rounded-md bg-amber-600 text-white' : 'px-2 py-1 rounded-md text-slate-700';
+      });
+      document.querySelectorAll('[data-t]').forEach(el => {
+        const key = el.getAttribute('data-t');
+        if (txt[l][key]) el.textContent = txt[l][key];
+      });
+      renderVips();
+      calcProfit();
+    }
+
+    function renderVips() {
+      const box = document.getElementById('vip-list');
+      const btnText = lang === 'am' ? 'ይግዙ' : (lang === 'om' ? 'Biti' : 'Buy');
+      const dayText = lang === 'am' ? 'የቀን ትርፍ' : (lang === 'om' ? 'Buʼaa Guyyaa' : 'Daily Profit');
+      box.innerHTML = cfg.vips.map((v, i) => {
+        const dayProfit = Math.round(v.price * (v.rate / 100));
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${i === 1 ? 'border-2 border-amber-500' : 'border-slate-200'} flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-extrabold text-amber-800 text-sm">${v.name}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${v.rate}% / ቀን</span>
+              </div>
+              <p class="text-2xl font-extrabold text-slate-900">${v.price.toLocaleString()} <span class="text-xs font-semibold text-slate-500">ETB</span></p>
+              <p class="text-xs text-slate-600 mt-2">${dayText}: <strong class="text-emerald-700">+${dayProfit.toLocaleString()} ETB</strong></p>
+            </div>
+            <button onclick="openDeposit(${i})" class="mt-4 w-full py-2.5 rounded-xl text-xs font-bold gold-btn">${v.name} ${btnText}</button>
+          </div>
+        `;
+      }).join('');
+
+      const sel = document.getElementById('calc-vip');
+      sel.innerHTML = cfg.vips.map((v, i) => `<option value="${v.price}" ${i === depVipIdx ? 'selected' : ''}>${v.name} — ${v.price.toLocaleString()} ETB</option>`).join('');
+    }
+
+    function calcProfit() {
+      const price = parseInt(document.getElementById('calc-vip').value, 10) || 6000;
+      const l1 = parseInt(document.getElementById('c-l1').value, 10);
+      const l2 = parseInt(document.getElementById('c-l2').value, 10);
+      const l3 = parseInt(document.getElementById('c-l3').value, 10);
+      document.getElementById('c-l1-v').textContent = l1;
+      document.getElementById('c-l2-v').textContent = l2;
+      document.getElementById('c-l3-v').textContent = l3;
+
+      const daily = Math.round(price * 0.10);
+      const ref = Math.round((l1 * price * 0.15) + (l2 * price * 0.07) + (l3 * price * 0.03));
+      document.getElementById('c-daily').textContent = daily.toLocaleString() + ' ETB';
+      document.getElementById('c-ref').textContent = ref.toLocaleString() + ' ETB';
+      document.getElementById('c-30').textContent = ((daily * 30) + ref).toLocaleString() + ' ETB';
+    }
+
+    function openAuth(mode) {
+      switchAuth(mode);
+      showM('auth-modal');
+    }
+
+    function switchAuth(mode) {
+      const isL = mode === 'login';
+      document.getElementById('f-login').classList.toggle('hidden', !isL);
+      document.getElementById('f-reg').classList.toggle('hidden', isL);
+      document.getElementById('tab-l').className = isL ? 'py-2 rounded-lg bg-amber-600 text-white' : 'py-2 rounded-lg text-slate-700';
+      document.getElementById('tab-r').className = !isL ? 'py-2 rounded-lg bg-amber-600 text-white' : 'py-2 rounded-lg text-slate-700';
+    }
+
+    function doRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('r-name').value.trim();
+      const phone = document.getElementById('r-phone').value.trim();
+      const pass = document.getElementById('r-pass').value;
+      users.push({
+        name, phone, pass,
+        code: 'MHG-' + Math.floor(1000 + Math.random() * 9000),
+        vip: 'None', bal: 0, day: 0
+      });
+      curUserIdx = users.length - 1;
+      saveAll();
+      refreshUser();
+      closeM('auth-modal');
+      toast('ተመዝግበዋል! እንኳን ደህና መጡ።');
+    }
+
+    function doLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById('l-phone').value.trim();
+      const pass = document.getElementById('l-pass').value;
+      const idx = users.findIndex(u => u.phone === phone && u.pass === pass);
+      if (idx === -1) return toast('ስልክ ወይም Password ትክክል አይደለም።');
+      curUserIdx = idx;
+      saveAll();
+      refreshUser();
+      closeM('auth-modal');
+      toast('ገብተዋል!');
+    }
+
+    function logoutMember() {
+      curUserIdx = -1;
+      saveAll();
+      refreshUser();
+    }
+
+    function refreshUser() {
+      const u = curUserIdx >= 0 ? users[curUserIdx] : null;
+      document.getElementById('guest-nav').classList.toggle('hidden', !!u);
+      document.getElementById('user-nav').classList.toggle('hidden', !u);
+      document.getElementById('user-nav').classList.toggle('flex', !!u);
+
+      document.getElementById('nav-user-name').textContent = u ? u.name : 'User';
+      document.getElementById('w-name').textContent = u ? u.name : 'አባል';
+      document.getElementById('w-vip').textContent = u ? u.vip : 'Standard';
+      document.getElementById('w-bal').textContent = (u ? u.bal : 0).toLocaleString() + ' ETB';
+      document.getElementById('w-day').textContent = (u ? u.day : 0).toLocaleString() + ' ETB';
+      document.getElementById('w-code').textContent = u ? u.code : 'MHG-8492';
+      renderUserTxs();
+    }
+
+    function openDeposit(idx) {
+      if (curUserIdx < 0) return openAuth('register');
+      depVipIdx = idx;
+      ssData = '';
+      document.getElementById('ss-file').value = '';
+      document.getElementById('ss-prev').classList.add('hidden');
+      renderDepVips();
+      pickPay(payKind);
+      showM('dep-modal');
+    }
+
+    function renderDepVips() {
+      document.getElementById('dep-vips').innerHTML = cfg.vips.map((v, i) => `
+        <button type="button" onclick="depVipIdx=${i};renderDepVips()" class="p-2 rounded-xl border ${i === depVipIdx ? 'border-amber-600 bg-amber-50 font-bold' : 'border-slate-200'}">
+          <div>${v.name}</div>
+          <div class="text-amber-800">${v.price.toLocaleString()}</div>
+        </button>
+      `).join('');
+    }
+
+    function pickPay(kind) {
+      payKind = kind;
+      document.getElementById('m-tb').className = kind === 'tb' ? 'p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900' : 'p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700';
+      document.getElementById('m-cbe').className = kind === 'cbe' ? 'p-2.5 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-900' : 'p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700';
+      document.getElementById('dep-holder').textContent = cfg.rep;
+      document.getElementById('dep-acc-lbl').textContent = kind === 'tb' ? 'Telebirr' : 'CBE';
+      document.getElementById('dep-acc-num').textContent = kind === 'tb' ? cfg.tb : cfg.cbe;
+    }
+
+    function prevSS(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        ssData = ev.target.result;
+        const img = document.getElementById('ss-prev');
+        img.src = ssData;
+        img.classList.remove('hidden');
+      };
+      r.readAsDataURL(f);
+    }
+
+    function sendScreenshot(e) {
+      e.preventDefault();
+      if (!ssData) return toast('እስክሪን ሹት ይምረጡ');
+      const v = cfg.vips[depVipIdx];
+      const u = users[curUserIdx];
+      txs.unshift({
+        uIdx: curUserIdx,
+        uName: u.name,
+        kind: v.name,
+        method: payKind === 'tb' ? 'Telebirr' : 'CBE',
+        amt: v.price,
+        status: 'Pending',
+        ss: ssData
+      });
+      saveAll();
+      renderUserTxs();
+      closeM('dep-modal');
+      toast('እስክሪን ሹት ተልኳል!');
+    }
+
+    function openWithdraw() {
+      if (curUserIdx < 0) return openAuth('login');
+      showM('wd-modal');
+    }
+
+    function doWithdraw(e) {
+      e.preventDefault();
+      const u = users[curUserIdx];
+      const amt = parseInt(document.getElementById('wd-amt').value, 10);
+      if (amt > u.bal) return toast('በቂ ሂሳብ የለዎትም');
+      u.bal -= amt;
+      txs.unshift({
+        uIdx: curUserIdx,
+        uName: u.name,
+        kind: 'Withdraw',
+        method: document.getElementById('wd-m').value,
+        amt,
+        status: 'Pending',
+        ss: ''
+      });
+      saveAll();
+      refreshUser();
+      closeM('wd-modal');
+      toast('የወጪ ጥያቄ ገብቷል');
+    }
+
+    function renderUserTxs() {
+      const box = document.getElementById('w-txs');
+      const mine = txs.filter(t => t.uIdx === curUserIdx);
+      if (!mine.length) {
+        box.innerHTML = '<p class="text-slate-400 text-center py-2">ምንም ታሪክ የለም።</p>';
+        return;
+      }
+      box.innerHTML = mine.map(t => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border">
+          <span><strong>${t.kind}</strong> (${t.method}) — <strong>${t.amt.toLocaleString()} ETB</strong></span>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">${t.status}</span>
+            ${t.ss ? `<button onclick="openRec('${t.ss}')" class="text-amber-800 underline font-semibold">Receipt</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openRec(src) {
+      document.getElementById('rec-img').src = src;
+      showM('rec-modal');
+    }
+
+    function renderPayouts() {
+      const rows = [
+        ['Selamawit B.', '0911****84', '3,600 ETB', 'Telebirr'],
+        ['Bereket A.', '100048****921', '7,800 ETB', 'CBE'],
+        ['Hanna T.', '0923****19', '1,800 ETB', 'Telebirr'],
+        ['Yohannes G.', '100075****412', '15,600 ETB', 'CBE'],
+        ['Meron A.', '0944****52', '4,200 ETB', 'Telebirr'],
+        ['Fikadu G.', '100029****604', '9,100 ETB', 'CBE']
+      ];
+      const all = [...rows, ...rows];
+      document.getElementById('payout-rows').innerHTML = all.map(r => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border text-xs">
+          <span class="font-bold text-slate-800">${r[0]}</span>
+          <span class="font-mono text-slate-500">${r[1]}</span>
+          <span class="font-extrabold text-emerald-700">${r[2]}</span>
+          <span class="text-slate-600 font-semibold">${r[3]}</span>
+        </div>
+      `).join('');
+    }
+
+    function changeGoldPhoto(n, e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        document.getElementById('gold-photo-' + n).src = ev.target.result;
+        toast('ፎቶ ተቀይሯል');
+      };
+      r.readAsDataURL(f);
+    }
+
+    function openAdmin() {
+      showM('adm-modal');
+      if (admLogged) showAdmPanel();
+      else {
+        document.getElementById('adm-login').classList.remove('hidden');
+        document.getElementById('adm-panel').classList.add('hidden');
+      }
+    }
+
+    function admAuth(e) {
+      e.preventDefault();
+      const em = document.getElementById('a-email').value.trim().toLowerCase();
+      const ps = document.getElementById('a-pass').value;
+      if (em === cfg.admEmail.toLowerCase() && ps === cfg.admPass) {
+        admLogged = true;
+        localStorage.setItem('mhg_adm_v2', '1');
+        showAdmPanel();
+      } else toast('ኢሜይል ወይም Password ስህተት ነው');
+    }
+
+    function admOut() {
+      admLogged = false;
+      localStorage.removeItem('mhg_adm_v2');
+      closeM('adm-modal');
+    }
+
+    function showAdmPanel() {
+      document.getElementById('adm-login').classList.add('hidden');
+      document.getElementById('adm-panel').classList.remove('hidden');
+
+      document.getElementById('s-rep').value = cfg.rep;
+      document.getElementById('s-cbe').value = cfg.cbe;
+      document.getElementById('s-tb').value = cfg.tb;
+      document.getElementById('s-ph').value = cfg.ph;
+      document.getElementById('s-tg').value = cfg.tg;
+      document.getElementById('s-v1p').value = cfg.vips[0].price;
+      document.getElementById('s-v1r').value = cfg.vips[0].rate;
+      document.getElementById('s-v2p').value = cfg.vips[1].price;
+      document.getElementById('s-v2r').value = cfg.vips[1].rate;
+      document.getElementById('s-v3p').value = cfg.vips[2].price;
+      document.getElementById('s-v3r').value = cfg.vips[2].rate;
+
+      renderAdmUsers();
+      renderAdmTxs();
+    }
+
+    function renderAdmUsers() {
+      document.getElementById('adm-users').innerHTML = users.map((u, i) => `
+        <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border">
+          <span><strong>${u.name}</strong> • ${u.phone} • <span class="text-amber-800 font-bold">${u.vip}</span> • <strong>${u.bal.toLocaleString()} ETB</strong></span>
+          <button onclick="startUEdit(${i})" class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-bold">Edit</button>
+        </div>
+      `).join('');
+    }
+
+    function startUEdit(i) {
+      const u = users[i];
+      document.getElementById('eu-idx').value = i;
+      document.getElementById('eu-name').value = u.name;
+      document.getElementById('eu-phone').value = u.phone;
+      document.getElementById('eu-vip').value = u.vip;
+      document.getElementById('eu-bal').value = u.bal;
+      document.getElementById('adm-u-edit').classList.remove('hidden');
+    }
+
+    function saveUEdit() {
+      const i = parseInt(document.getElementById('eu-idx').value, 10);
+      const u = users[i];
+      u.name = document.getElementById('eu-name').value.trim();
+      u.phone = document.getElementById('eu-phone').value.trim();
+      u.vip = document.getElementById('eu-vip').value;
+      u.bal = parseInt(document.getElementById('eu-bal').value, 10) || 0;
+      const vObj = cfg.vips.find(x => x.name === u.vip);
+      u.day = vObj ? Math.round(vObj.price * (vObj.rate / 100)) : 0;
+      saveAll();
+      renderAdmUsers();
+      refreshUser();
+      document.getElementById('adm-u-edit').classList.add('hidden');
+      toast('ተጠቃሚ ተቀይሯል');
+    }
+
+    function renderAdmTxs() {
+      const box = document.getElementById('adm-txs');
+      if (!txs.length) return box.innerHTML = '<p class="text-slate-400">ምንም ጥያቄ የለም።</p>';
+      box.innerHTML = txs.map((t, i) => `
+        <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border">
+          <span><strong>${t.uName}</strong> • ${t.kind} • <strong>${t.amt.toLocaleString()} ETB</strong> [${t.status}]</span>
+          <div class="flex gap-1.5">
+            ${t.ss ? `<button onclick="openRec('${t.ss}')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900">Receipt</button>` : ''}
+            ${t.status === 'Pending' ? `<button onclick="appTx(${i})" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">Approve</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function appTx(i) {
+      const t = txs[i];
+      t.status = 'Completed';
+      if (t.kind.startsWith('VIP') && users[t.uIdx]) {
+        const u = users[t.uIdx];
+        u.vip = t.kind;
+        const vObj = cfg.vips.find(x => x.name === t.kind) || cfg.vips[0];
+        u.day = Math.round(vObj.price * (vObj.rate / 100));
+      }
+      saveAll();
+      renderAdmTxs();
+      renderAdmUsers();
+      refreshUser();
+      toast('ጸድቋል');
+    }
+
+    function saveCfg() {
+      cfg.rep = document.getElementById('s-rep').value.trim();
+      cfg.cbe = document.getElementById('s-cbe').value.trim();
+      cfg.tb = document.getElementById('s-tb').value.trim();
+      cfg.ph = document.getElementById('s-ph').value.trim();
+      cfg.tg = document.getElementById('s-tg').value.trim();
+      cfg.vips[0] = { name: 'VIP 1', price: +document.getElementById('s-v1p').value, rate: +document.getElementById('s-v1r').value };
+      cfg.vips[1] = { name: 'VIP 2', price: +document.getElementById('s-v2p').value, rate: +document.getElementById('s-v2r').value };
+      cfg.vips[2] = { name: 'VIP 3', price: +document.getElementById('s-v3p').value, rate: +document.getElementById('s-v3r').value };
+      saveAll();
+      syncFooter();
+      renderVips();
+      calcProfit();
+      closeM('adm-modal');
+      toast('ተቀምጧል');
+    }
+
+    function syncFooter() {
+      document.getElementById('f-rep').textContent = cfg.rep;
+      document.getElementById('f-phone').textContent = cfg.ph;
+      document.getElementById('f-phone-a').href = 'tel:' + cfg.ph;
+      document.getElementById('f-tg').textContent = cfg.tg;
+      document.getElementById('f-tg-a').href = 'https://t.me/' + cfg.tg.replace('@', '');
+    }
+
+    function toggleChat(open) {
+      document.getElementById('chat-open-btn').classList.toggle('hidden', open);
+      document.getElementById('chat-win').classList.toggle('hidden', !open);
+    }
+
+    function openChat() { toggleChat(true); }
+
+    function addMsg(who, text) {
+      const log = document.getElementById('chat-log');
+      const d = document.createElement('div');
+      d.className = who === 'me' ? 'text-right' : 'text-left';
+      d.innerHTML = `<span class="inline-block px-3 py-2 rounded-xl ${who === 'me' ? 'bg-amber-600 text-white' : 'bg-white border text-slate-800'}">${text}</span>`;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function sendChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chat-in');
+      const q = inp.value.trim();
+      if (!q) return;
+      addMsg('me', q);
+      inp.value = '';
+      setTimeout(() => {
+        const l = q.toLowerCase();
+        let ans = `ለእርዳታ በስልክ ${cfg.ph} ወይም በ Telegram ${cfg.tg} ያግኙን።`;
+        if (l.includes('vip') || l.includes('ትርፍ') || l.includes('ዋጋ')) {
+          ans = `VIP በቀን 10% ትርፍ ይሰጣል፦ ${cfg.vips.map(v => `${v.name} (${v.price.toLocaleString()} ETB)`).join(', ')}።`;
+        } else if (l.includes('ክፍያ') || l.includes('cbe') || l.includes('telebirr') || l.includes('እስክሪን')) {
+          ans = 'VIP ለመግዛት "+ VIP ይግዙ / እስክሪን ሹት" ይጫኑ፤ በውስጡ Telebirr እና CBE አሉ፣ ከከፈሉ በኋላ እስክሪን ሹት ብቻ ይላኩ።';
+        }
+        addMsg('bot', ans);
+      }, 450);
+    }
+
+    function showM(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeM(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function toast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    addMsg('bot', 'ሰላም! ስለ Mercy Habesha Gold የወርቅ ኢንቨስትመንት፣ VIP ወይም ክፍያ ይጠይቁኝ።');
+    syncFooter();
+    renderVips();
+    calcProfit();
+    refreshUser();
+    renderPayouts();
+  </script>
+</body>
+</html>
